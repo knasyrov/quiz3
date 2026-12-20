@@ -1,0 +1,1451 @@
+===== FILE: quiz_app/static/style.css ===== =====
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #faf8f3;
+  --border: #e4dfd3;
+  --border-strong: #cfc8b8;
+  --text: #23211c;
+  --text-muted: #6f6a5e;
+  --text-faint: #9a9486;
+  --primary: #b45309;
+  --primary-hover: #92400e;
+  --primary-soft: #fdf1e0;
+  --success: #15803d;
+  --success-soft: #e9f7ee;
+  --danger: #b91c1c;
+  --danger-soft: #fbecec;
+  --warning: #b45309;
+  --warning-soft: #fdf1e0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 0 rgba(35, 33, 28, .04);
+  --shadow-md: 0 2px 8px rgba(35, 33, 28, .07);
+  --shadow-lg: 0 10px 30px rgba(35, 33, 28, .12);
+  --transition: .16s ease;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: var(--font);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1815;
+    --surface: #232019;
+    --surface-2: #2a261f;
+    --border: #3a352b;
+    --border-strong: #4d4638;
+    --text: #f0ece2;
+    --text-muted: #a8a193;
+    --text-faint: #7d7668;
+    --primary: #f59e0b;
+    --primary-hover: #fbbf24;
+    --primary-soft: #3a2c12;
+    --success: #4ade80;
+    --success-soft: #14331f;
+    --danger: #f87171;
+    --danger-soft: #3a1c1c;
+    --warning: #fbbf24;
+    --warning-soft: #3a2c12;
+    --shadow-sm: 0 1px 0 rgba(0, 0, 0, .3);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, .4);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, .55);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* ---------- Topbar ---------- */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+.brand-logo {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  background: var(--text);
+  display: grid; place-items: center;
+  color: var(--bg);
+  font-family: var(--font-head);
+  font-weight: 700; font-size: 16px;
+}
+.user-pill { display: flex; align-items: center; gap: 10px; }
+.user-email {
+  font-size: 13px;
+  color: var(--text-muted);
+  max-width: 220px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: grid; place-items: center;
+  font-weight: 700; font-size: 13px;
+  border: 1px solid var(--border);
+}
+
+/* ---------- Layout ---------- */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 22px;
+}
+@media (max-width: 860px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: none;
+}
+.card + .card { margin-top: 22px; }
+.card-title {
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 16px;
+  display: flex; align-items: center; gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.card-title .badge-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+
+/* ---------- Forms ---------- */
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.input, .textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: inherit;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.input:focus, .textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.textarea {
+  resize: vertical;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--text);
+  background: var(--text);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), opacity var(--transition);
+}
+.btn:hover { background: #3a362e; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.btn-ghost:hover { background: var(--surface-2); }
+
+.btn-soft {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary-soft);
+}
+.btn-soft:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+.btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn-danger:hover { background: #991b1b; }
+
+.btn-block { width: 100%; }
+
+/* ---------- Tabs ---------- */
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+.tab {
+  padding: 10px 16px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color var(--transition), border-color var(--transition);
+  user-select: none;
+}
+.tab:hover { color: var(--text); }
+.tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* ---------- Subjects grid ---------- */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+.subject-card {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+  user-select: none;
+}
+.subject-card:hover { border-color: var(--border-strong); background: var(--surface); }
+.subject-card.active { border-color: var(--primary); background: var(--primary-soft); }
+.subject-icon {
+  width: 38px; height: 38px; border-radius: 8px;
+  display: grid; place-items: center;
+  font-family: var(--font-head);
+  font-weight: 700; font-size: 16px; color: #fff;
+  flex-shrink: 0;
+}
+.subject-info { min-width: 0; }
+.subject-name {
+  font-weight: 600; font-size: 14px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.subject-count { font-size: 12px; color: var(--text-muted); }
+
+/* ---------- Test list ---------- */
+.test-list { display: flex; flex-direction: column; gap: 10px; }
+.test-card {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px;
+  padding: 15px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), background var(--transition);
+}
+.test-card:hover { border-color: var(--primary); background: var(--surface-2); }
+.test-card-info { min-width: 0; }
+.test-card-title {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 3px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.test-card-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ---------- Question cards ---------- */
+.question {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.question-head {
+  display: flex; align-items: flex-start; gap: 12px;
+  margin-bottom: 14px;
+}
+.question-num {
+  flex-shrink: 0;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text);
+  color: var(--text);
+  display: grid; place-items: center;
+  font-weight: 700;
+  font-size: 12px;
+}
+.question-text { font-weight: 600; font-size: 15px; line-height: 1.45; }
+.options { display: grid; gap: 8px; }
+.option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+  user-select: none;
+}
+.option:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.option input { display: none; }
+.option-radio {
+  flex-shrink: 0;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  position: relative;
+  transition: border-color var(--transition), background var(--transition);
+}
+.option input:checked + .option-radio {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.option input:checked + .option-radio::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+.option.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* ---------- Result banner ---------- */
+.result-banner {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  margin-top: 16px;
+  border-left: 4px solid;
+}
+.result-banner.ok {
+  background: var(--success-soft);
+  color: var(--success);
+  border-left-color: var(--success);
+}
+.result-banner.bad {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-left-color: var(--danger);
+}
+.result-big {
+  font-family: var(--font-head);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+.result-sub { font-size: 13px; font-weight: 500; opacity: .85; }
+
+/* ---------- History ---------- */
+.history-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+.history-item:last-child { border-bottom: none; }
+.history-title { font-weight: 600; font-size: 14px; }
+.history-date { font-size: 12px; color: var(--text-muted); }
+.history-score {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.score-good { background: var(--success-soft); color: var(--success); }
+.score-mid { background: var(--warning-soft); color: var(--warning); }
+.score-bad { background: var(--danger-soft); color: var(--danger); }
+
+/* ---------- Admin subject list ---------- */
+.subj-admin-item {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+}
+.subj-admin-item:last-child { margin-bottom: 0; }
+.subj-admin-name { font-weight: 600; font-size: 14px; }
+
+/* ---------- Editor ---------- */
+.editor-surface {
+  min-height: 44px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  outline: none;
+  line-height: 1.5;
+}
+.editor-surface:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.editor-surface:empty::before {
+  content: attr(data-placeholder);
+  color: var(--text-faint);
+}
+.editor-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.editor-bar .btn {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+.editor-img {
+  max-width: 100%;
+  max-height: 180px;
+  vertical-align: middle;
+  border-radius: 4px;
+  margin: 2px 0;
+}
+
+/* ---------- Misc ---------- */
+.empty {
+  text-align: center;
+  padding: 28px 12px;
+  color: var(--text-faint);
+  font-size: 14px;
+  font-style: italic;
+}
+.muted { color: var(--text-muted); font-size: 13px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.spacer { flex: 1; }
+.divider { height: 1px; background: var(--border); margin: 18px 0; }
+.hidden { display: none !important; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  top: 80px;
+  right: 22px;
+  max-width: 340px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--text);
+  box-shadow: var(--shadow-lg);
+  font-weight: 600;
+  font-size: 14px;
+  transform: translateX(20px);
+  opacity: 0;
+  transition: transform var(--transition), opacity var(--transition);
+  z-index: 100;
+}
+.toast.show { transform: translateX(0); opacity: 1; }
+.toast.ok { border-left-color: var(--success); color: var(--success); }
+.toast.err { border-left-color: var(--danger); color: var(--danger); }
+
+===== FILE: quiz_app/static/editor.js ===== =====
+// Простой WYSIWYG-редактор для полей вопросов/ответов.
+// Использование: attachEditor(element, { onUpload })
+function attachEditor(el, opts = {}) {
+  if (el.dataset.editorAttached) return;
+  el.dataset.editorAttached = "1";
+  el.contentEditable = "true";
+  el.classList.add("editor-surface");
+
+  const bar = document.createElement("div");
+  bar.className = "editor-bar";
+  bar.innerHTML = `
+    <button type="button" class="btn btn-ghost" data-act="img" title="Вставить картинку">🖼 Картинка</button>
+    <button type="button" class="btn btn-ghost" data-act="clear" title="Очистить">✕ Очистить</button>
+    <span class="muted" data-role="status"></span>
+  `;
+  el.parentNode.insertBefore(bar, el);
+
+  const status = bar.querySelector('[data-role="status"]');
+  const fileInput = document.createElement("input");
+  fileInput.type = "file";
+  fileInput.accept = "image/*";
+  fileInput.style.display = "none";
+  bar.appendChild(fileInput);
+
+  bar.querySelector('[data-act="img"]').onclick = () => fileInput.click();
+  bar.querySelector('[data-act="clear"]').onclick = () => {
+    el.innerHTML = "";
+    el.focus();
+  };
+
+  fileInput.onchange = async () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+    status.textContent = "Загрузка…";
+    try {
+      const url = await opts.onUpload(file);
+      insertImage(el, url);
+      status.textContent = "";
+    } catch (e) {
+      status.textContent = "Ошибка: " + e.message;
+    }
+    fileInput.value = "";
+  };
+
+  el.addEventListener("paste", async (e) => {
+    const items = e.clipboardData?.items || [];
+    for (const item of items) {
+      if (item.type.startsWith("image/")) {
+        e.preventDefault();
+        const file = item.getAsFile();
+        if (!file) continue;
+        status.textContent = "Загрузка…";
+        try {
+          const url = await opts.onUpload(file);
+          insertImage(el, url);
+          status.textContent = "";
+        } catch (err) {
+          status.textContent = "Ошибка: " + err.message;
+        }
+        return;
+      }
+    }
+  });
+}
+
+function insertImage(el, url) {
+  const img = document.createElement("img");
+  img.src = url;
+  img.className = "editor-img";
+  img.alt = "";
+  const sel = window.getSelection();
+  if (sel.rangeCount) {
+    const range = sel.getRangeAt(0);
+    range.deleteContents();
+    range.insertNode(img);
+    range.setStartAfter(img);
+    range.collapse(true);
+    sel.removeAllRanges();
+    sel.addRange(range);
+  } else {
+    el.appendChild(img);
+  }
+}
+
+===== FILE: quiz_app/static/app.js ===== =====
+const API = "";
+let token = localStorage.getItem("token") || "";
+let currentUser = null;
+let subjects = [];
+let activeSubjectId = null;
+
+const $ = (id) => document.getElementById(id);
+
+function toast(msg, type = "ok") {
+  const t = $("toast");
+  t.textContent = msg;
+  t.className = "toast show " + (type === "ok" ? "ok" : "err");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => (t.className = "toast"), 2800);
+}
+function authHeaders() {
+  return token ? { Authorization: "Bearer " + token } : {};
+}
+function initials(email) {
+  return (email || "?").slice(0, 1).toUpperCase();
+}
+function fmtDate(s) {
+  return new Date(s).toLocaleString("ru-RU", {
+    day: "2-digit", month: "short", year: "numeric",
+    hour: "2-digit", minute: "2-digit"
+  });
+}
+function scoreClass(p) {
+  return p >= 70 ? "score-good" : p >= 40 ? "score-mid" : "score-bad";
+}
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function plural(n) {
+  const m = n % 10, h = n % 100;
+  if (m === 1 && h !== 11) return "";
+  if (m >= 2 && m <= 4 && (h < 10 || h >= 20)) return "а";
+  return "ов";
+}
+
+function renderMath(el) {
+  if (!window.renderMathInElement) return;
+  renderMathInElement(el, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+}
+
+async function login() {
+  const username = $("login-email").value.trim();
+  const password = $("login-pass").value;
+  if (!username || !password) return toast("Заполните все поля", "err");
+  const r = await fetch(API + "/auth/login", {
+    method: "POST",
+    body: new URLSearchParams({ username, password })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) return toast(j.detail || "Ошибка входа", "err");
+  token = j.access_token;
+  localStorage.setItem("token", token);
+  toast("Добро пожаловать!");
+  boot();
+}
+async function register() {
+  const email = $("reg-email").value.trim();
+  const password = $("reg-pass").value;
+  if (!email || password.length < 6) return toast("Email и пароль ≥ 6 символов", "err");
+  const r = await fetch(API + "/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) return toast(j.detail || "Ошибка регистрации", "err");
+  token = j.access_token;
+  localStorage.setItem("token", token);
+  toast("Аккаунт создан!");
+  boot();
+}
+function logout() {
+  token = "";
+  currentUser = null;
+  activeSubjectId = null;
+  localStorage.removeItem("token");
+  renderUser();
+  $("auth-section").classList.remove("hidden");
+  $("app-section").classList.add("hidden");
+  toast("Вы вышли из системы");
+}
+async function fetchProfile() {
+  if (!token) return null;
+  const r = await fetch(API + "/cabinet/profile", { headers: authHeaders() });
+  return r.ok ? r.json() : null;
+}
+function renderUser() {
+  const bar = $("userbar");
+  const adminLink = $("admin-link");
+  if (!currentUser) {
+    bar.innerHTML = `<span class="user-email">Гость</span>`;
+    if (adminLink) adminLink.classList.add("hidden");
+    return;
+  }
+  const badge = currentUser.is_admin ? " · админ" : "";
+  bar.innerHTML = `
+    <div class="avatar">${initials(currentUser.email)}</div>
+    <span class="user-email" title="${currentUser.email}">${currentUser.email}${badge}</span>
+    <button class="btn btn-ghost" id="logout-btn">Выйти</button>`;
+  $("logout-btn").onclick = logout;
+  if (adminLink) adminLink.classList.toggle("hidden", !currentUser.is_admin);
+}
+
+async function loadSubjects() {
+  const r = await fetch(API + "/subjects");
+  subjects = await r.json();
+  renderSubjects();
+}
+function renderSubjects() {
+  const grid = $("subjects-grid");
+  if (!subjects.length) {
+    grid.innerHTML = `<div class="empty">Дисциплины не добавлены</div>`;
+    return;
+  }
+  grid.innerHTML = subjects.map((s) => `
+    <div class="subject-card ${activeSubjectId === s.id ? "active" : ""}" data-subject="${s.id}">
+      <div class="subject-icon" style="background:${s.color}">${s.icon}</div>
+      <div class="subject-info">
+        <div class="subject-name">${escapeHtml(s.name)}</div>
+        <div class="subject-count">${s.tests_count} тест${plural(s.tests_count)}</div>
+      </div>
+    </div>`).join("");
+  grid.querySelectorAll(".subject-card").forEach((c) => {
+    c.onclick = () => filterBySubject(parseInt(c.dataset.subject));
+  });
+}
+function filterBySubject(id) {
+  activeSubjectId = (activeSubjectId === id) ? null : id;
+  const subj = subjects.find((s) => s.id === activeSubjectId);
+  $("tests-title").textContent = subj ? "Тесты · " + subj.name : "Тесты";
+  renderSubjects();
+  loadTests();
+}
+
+async function loadTests() {
+  let url = API + "/tests";
+  if (activeSubjectId) url += "?subject_id=" + activeSubjectId;
+  const r = await fetch(url);
+  const tests = await r.json();
+  const list = $("tests-list");
+  if (!tests.length) {
+    list.innerHTML = `<div class="empty">Пока нет доступных тестов</div>`;
+    return;
+  }
+  list.innerHTML = tests.map((t) => {
+    const badge = t.subject
+      ? `<span class="subject-count" style="color:${t.subject.color}">${t.subject.icon} ${escapeHtml(t.subject.name)}</span>`
+      : "";
+    return `
+      <div class="test-card" data-id="${t.id}">
+        <div class="test-card-info">
+          <div class="test-card-title">${escapeHtml(t.title)}</div>
+          <div class="test-card-desc">${escapeHtml(t.description || "Без описания")} ${badge}</div>
+        </div>
+        <a class="btn btn-soft" href="/test/${t.id}">Пройти</a>
+      </div>`;
+  }).join("");
+  renderMath(list);
+}
+
+async function loadHistory() {
+  if (!token) return;
+  const r = await fetch(API + "/cabinet/history", { headers: authHeaders() });
+  if (!r.ok) return;
+  const items = await r.json();
+  const list = $("history-list");
+  if (!items.length) {
+    list.innerHTML = `<div class="empty">Пока нет пройденных тестов</div>`;
+    return;
+  }
+  list.innerHTML = items.map((a) => `
+    <div class="history-item">
+      <div>
+        <div class="history-title">${escapeHtml(a.test_title)}</div>
+        <div class="history-date">${fmtDate(a.completed_at)}</div>
+      </div>
+      <div class="history-score ${scoreClass(a.percent)}">${a.score}/${a.total} · ${a.percent}%</div>
+    </div>`).join("");
+}
+
+document.querySelectorAll(".tab").forEach((tab) => {
+  tab.onclick = () => {
+    document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+    const isLogin = tab.dataset.tab === "login";
+    $("login-form").classList.toggle("hidden", !isLogin);
+    $("register-form").classList.toggle("hidden", isLogin);
+  };
+});
+
+async function boot() {
+  if (!token) {
+    $("auth-section").classList.remove("hidden");
+    $("app-section").classList.add("hidden");
+    renderUser();
+    return;
+  }
+  currentUser = await fetchProfile();
+  if (!currentUser) { logout(); return; }
+  $("auth-section").classList.add("hidden");
+  $("app-section").classList.remove("hidden");
+  renderUser();
+  await loadSubjects();
+  loadTests();
+  loadHistory();
+}
+
+$("login-btn").onclick = login;
+$("register-btn").onclick = register;
+$("login-pass").addEventListener("keydown", (e) => e.key === "Enter" && login());
+$("reg-pass").addEventListener("keydown", (e) => e.key === "Enter" && register());
+$("filter-reset").onclick = () => {
+  activeSubjectId = null;
+  $("tests-title").textContent = "Тесты";
+  renderSubjects();
+  loadTests();
+};
+
+boot();
+
+===== FILE: quiz_app/static/test.js ===== =====
+const API = "";
+let token = localStorage.getItem("token") || "";
+let testId = null;
+let currentTest = null;
+
+const $ = (id) => document.getElementById(id);
+
+function toast(msg, type = "ok") {
+  const t = $("toast");
+  t.textContent = msg;
+  t.className = "toast show " + (type === "ok" ? "ok" : "err");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => (t.className = "toast"), 2800);
+}
+function authHeaders() {
+  return token ? { Authorization: "Bearer " + token } : {};
+}
+function initials(email) { return (email || "?").slice(0, 1).toUpperCase(); }
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function renderMath(el) {
+  if (!window.renderMathInElement) return;
+  renderMathInElement(el, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+}
+
+async function loadUser() {
+  if (!token) { renderGuest(); return; }
+  const r = await fetch(API + "/cabinet/profile", { headers: authHeaders() });
+  if (!r.ok) { token = ""; localStorage.removeItem("token"); renderGuest(); return; }
+  const user = await r.json();
+  renderUser(user);
+}
+function renderGuest() {
+  $("userbar").innerHTML = `<span class="user-email">Гость</span>`;
+}
+function renderUser(user) {
+  const badge = user.is_admin ? " · админ" : "";
+  $("userbar").innerHTML = `
+    <div class="avatar">${initials(user.email)}</div>
+    <span class="user-email" title="${user.email}">${user.email}${badge}</span>`;
+}
+
+function getTestIdFromUrl() {
+  const m = window.location.pathname.match(/\/test\/(\d+)/);
+  return m ? parseInt(m[1]) : null;
+}
+
+async function loadTest() {
+  testId = getTestIdFromUrl();
+  if (!testId) {
+    $("test-area").innerHTML = `<div class="empty">Тест не указан</div>`;
+    return;
+  }
+  const r = await fetch(API + "/tests/" + testId);
+  if (!r.ok) {
+    $("test-area").innerHTML = `<div class="empty">Тест не найден</div>`;
+    return;
+  }
+  currentTest = await r.json();
+  $("test-title").textContent = currentTest.title;
+  $("test-desc").innerHTML = currentTest.description || "";
+  renderTest();
+}
+
+function renderTest() {
+  const t = currentTest;
+  $("test-area").innerHTML = `
+    <form id="test-form">
+      ${t.questions.map((q, i) => `
+        <div class="question">
+          <div class="question-head">
+            <div class="question-num">${i + 1}</div>
+            <div class="question-text">${q.text}</div>
+          </div>
+          <div class="options">
+            ${q.options.map((opt, idx) => `
+              <label class="option">
+                <input type="radio" name="q${q.id}" value="${idx}" />
+                <span class="option-radio"></span>
+                <span>${opt}</span>
+              </label>`).join("")}
+          </div>
+        </div>`).join("")}
+    </form>
+    <button class="btn btn-block" id="submit-test">Отправить ответы</button>
+    <div id="test-result"></div>`;
+  $("submit-test").onclick = submitTest;
+  renderMath($("test-area"));
+  renderMath($("test-desc"));
+}
+
+async function submitTest() {
+  if (!token) return toast("Сначала войдите на главной странице", "err");
+  const answers = [];
+  $("test-form").querySelectorAll("input[type=radio]:checked").forEach((inp) => {
+    answers.push({
+      question_id: parseInt(inp.name.slice(1)),
+      selected_index: parseInt(inp.value)
+    });
+  });
+  if (!answers.length) return toast("Выберите хотя бы один ответ", "err");
+  const r = await fetch(API + "/tests/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...authHeaders() },
+    body: JSON.stringify({ test_id: testId, answers })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) return toast(j.detail || "Ошибка отправки", "err");
+  const ok = j.percent >= 60;
+  $("test-result").innerHTML = `
+    <div class="result-banner ${ok ? "ok" : "bad"}">
+      <div class="result-big">${j.percent}%</div>
+      <div>
+        <div>${ok ? "Отличный результат!" : "Стоит повторить материал"}</div>
+        <div class="result-sub">Правильных ответов: ${j.score} из ${j.total}</div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <a href="/" class="btn btn-ghost">← К списку тестов</a>
+      <a href="/test/${testId}" class="btn btn-soft">Пройти ещё раз</a>
+    </div>`;
+  $("submit-test").disabled = true;
+  toast("Результат сохранён");
+}
+
+loadUser();
+loadTest();
+===== FILE: quiz_app/static/admin.js ===== =====
+const API = "";
+let token = localStorage.getItem("token") || "";
+let currentUser = null;
+let subjects = [];
+let admQuestions = [];
+
+const $ = (id) => document.getElementById(id);
+
+function toast(msg, type = "ok") {
+  const t = $("toast");
+  t.textContent = msg;
+  t.className = "toast show " + (type === "ok" ? "ok" : "err");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => (t.className = "toast"), 2800);
+}
+function authHeaders() { return token ? { Authorization: "Bearer " + token } : {}; }
+function initials(email) { return (email || "?").slice(0, 1).toUpperCase(); }
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// ---------- Auth guard ----------
+async function guard() {
+  if (!token) { location.href = "/"; return; }
+  const r = await fetch(API + "/cabinet/profile", { headers: authHeaders() });
+  if (!r.ok) { token = ""; localStorage.removeItem("token"); location.href = "/"; return; }
+  currentUser = await r.json();
+  if (!currentUser.is_admin) { location.href = "/"; return; }
+  $("userbar").innerHTML = `
+    <div class="avatar">${initials(currentUser.email)}</div>
+    <span class="user-email">${currentUser.email} · админ</span>`;
+}
+
+// ---------- Subjects ----------
+async function loadSubjects() {
+  const r = await fetch(API + "/subjects");
+  subjects = await r.json();
+  renderAdminSubjects();
+  renderAdminSubjectSelect();
+}
+function renderAdminSubjects() {
+  const list = $("subjects-admin-list");
+  if (!subjects.length) {
+    list.innerHTML = `<div class="empty">Дисциплины не добавлены</div>`;
+    return;
+  }
+  list.innerHTML = subjects.map((s) => `
+    <div class="subj-admin-item">
+      <div class="subj-admin-name">${s.icon} ${escapeHtml(s.name)} <span class="subject-count">(${s.tests_count})</span></div>
+      <button class="btn btn-ghost" data-del-subj="${s.id}" style="padding:5px 10px;font-size:12px">Удалить</button>
+    </div>`).join("");
+  list.querySelectorAll("[data-del-subj]").forEach((b) => {
+    b.onclick = () => deleteSubject(parseInt(b.dataset.delSubj));
+  });
+}
+async function createSubject() {
+  const name = $("subj-name").value.trim();
+  const description = $("subj-desc").value.trim();
+  const icon = $("subj-icon").value.trim() || "📘";
+  const color = $("subj-color").value;
+  if (!name) return toast("Введите название", "err");
+  const r = await fetch(API + "/subjects", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...authHeaders() },
+    body: JSON.stringify({ name, description, icon, color })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) return toast(j.detail || "Ошибка создания", "err");
+  toast("Дисциплина добавлена: " + j.name);
+  $("subj-name").value = "";
+  $("subj-desc").value = "";
+  await loadSubjects();
+}
+async function deleteSubject(id) {
+  if (!confirm("Удалить дисциплину? Тесты останутся, но станут без дисциплины.")) return;
+  const r = await fetch(API + "/subjects/" + id, {
+    method: "DELETE", headers: authHeaders()
+  });
+  if (!r.ok) return toast("Ошибка удаления", "err");
+  toast("Дисциплина удалена");
+  await loadSubjects();
+}
+function renderAdminSubjectSelect() {
+  const sel = $("adm-subject");
+  if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = `<option value="">— без дисциплины —</option>` +
+    subjects.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
+  if (cur) sel.value = cur;
+}
+
+// ---------- Tests list ----------
+async function loadAdminTests() {
+  const r = await fetch(API + "/admin/tests", { headers: authHeaders() });
+  if (!r.ok) return;
+  const tests = await r.json();
+  const list = $("adm-tests-list");
+  if (!tests.length) {
+    list.innerHTML = `<div class="empty">Тестов пока нет</div>`;
+    return;
+  }
+  list.innerHTML = tests.map((t) => `
+    <div class="test-card">
+      <div class="test-card-info">
+        <div class="test-card-title">${escapeHtml(t.title)}</div>
+        <div class="test-card-desc">v${t.version_number} · ${t.questions_count} вопр. · ${escapeHtml(t.subject || "без дисциплины")}${t.versions_count > 1 ? ` · всего версий: ${t.versions_count}` : ""}</div>
+      </div>
+      <div class="row">
+        <a class="btn btn-soft" href="/admin/test/${t.id}">Редактировать</a>
+        <button class="btn btn-ghost" data-del-test="${t.id}" style="padding:6px 10px;font-size:12px">Удалить</button>
+      </div>
+    </div>
+  `).join("");
+  list.querySelectorAll("[data-del-test]").forEach((b) => {
+    b.onclick = () => deleteTest(parseInt(b.dataset.delTest));
+  });
+}
+async function deleteTest(id) {
+  if (!confirm("Удалить тест целиком?")) return;
+  const r = await fetch(API + "/admin/tests/" + id, {
+    method: "DELETE", headers: authHeaders(),
+  });
+  if (!r.ok) return toast("Ошибка удаления", "err");
+  toast("Тест удалён");
+  loadAdminTests();
+}
+
+// ---------- Test builder ----------
+async function uploadImage(file) {
+  const fd = new FormData();
+  fd.append("file", file);
+  const r = await fetch(API + "/uploads/image", {
+    method: "POST", headers: authHeaders(), body: fd,
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.detail || "Ошибка загрузки");
+  return j.url;
+}
+
+function admQuestionCard(q, qi) {
+  const card = document.createElement("div");
+  card.className = "question";
+  card.dataset.qi = qi;
+  card.innerHTML = `
+    <div class="row" style="margin-bottom:8px">
+      <b>Вопрос ${qi + 1}</b>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost" type="button" data-del-q="${qi}" style="padding:4px 8px;font-size:12px">Удалить</button>
+    </div>
+    <div class="field">
+      <label>Текст вопроса</label>
+      <div class="adm-q-text" data-placeholder="Введите вопрос…"></div>
+    </div>
+    <div class="field">
+      <label>Варианты ответов (отметьте правильный)</label>
+      <div class="adm-options"></div>
+      <button class="btn btn-ghost" type="button" data-add-opt="${qi}" style="margin-top:6px;padding:4px 10px;font-size:12px">+ Вариант</button>
+    </div>
+  `;
+  const textEl = card.querySelector(".adm-q-text");
+  textEl.innerHTML = q.text || "";
+  attachEditor(textEl, { onUpload: uploadImage });
+
+  const optsWrap = card.querySelector(".adm-options");
+  (q.options || ["", "", "", ""]).forEach((opt, oi) => {
+    optsWrap.appendChild(admOptionRow(qi, oi, opt, q.correct_index === oi));
+  });
+
+  card.querySelector(`[data-del-q="${qi}"]`).onclick = () => {
+    admQuestions.splice(qi, 1);
+    renderAdmQuestions();
+  };
+  card.querySelector(`[data-add-opt="${qi}"]`).onclick = () => {
+    admQuestions[qi].options.push("");
+    renderAdmQuestions();
+  };
+  return card;
+}
+
+function admOptionRow(qi, oi, html, correct) {
+  const row = document.createElement("div");
+  row.className = "row";
+  row.style.cssText = "margin-bottom:6px;align-items:flex-start";
+  row.innerHTML = `
+    <input type="radio" name="adm-correct-${qi}" ${correct ? "checked" : ""} style="margin-top:10px" />
+    <div class="adm-opt-text" style="flex:1" data-placeholder="Вариант ${oi + 1}"></div>
+    <button class="btn btn-ghost" type="button" style="padding:4px 8px;font-size:12px">✕</button>
+  `;
+  const optEl = row.querySelector(".adm-opt-text");
+  optEl.innerHTML = html || "";
+  attachEditor(optEl, { onUpload: uploadImage });
+
+  row.querySelector("input[type=radio]").onchange = () => {
+    admQuestions[qi].correct_index = oi;
+  };
+  row.querySelector("button").onclick = () => {
+    admQuestions[qi].options.splice(oi, 1);
+    if (admQuestions[qi].correct_index >= admQuestions[qi].options.length) {
+      admQuestions[qi].correct_index = 0;
+    }
+    renderAdmQuestions();
+  };
+  return row;
+}
+
+function renderAdmQuestions() {
+  const wrap = $("adm-questions-list");
+  wrap.innerHTML = "";
+  admQuestions.forEach((q, qi) => wrap.appendChild(admQuestionCard(q, qi)));
+}
+
+function collectAdmQuestions() {
+  return admQuestions.map((q, qi) => {
+    const card = document.querySelector(`[data-qi="${qi}"]`);
+    const text = card.querySelector(".adm-q-text").innerHTML.trim();
+    const options = [...card.querySelectorAll(".adm-opt-text")].map((el) => el.innerHTML.trim());
+    return { text, options, correct_index: q.correct_index };
+  });
+}
+
+async function createTest() {
+  const title = $("adm-title").value.trim();
+  const description = $("adm-desc").value.trim();
+  const subjectVal = $("adm-subject").value;
+  const subject_id = subjectVal ? parseInt(subjectVal) : null;
+  const questions = collectAdmQuestions();
+  if (!title) return toast("Введите название", "err");
+  if (!questions.length) return toast("Добавьте хотя бы один вопрос", "err");
+  for (const q of questions) {
+    if (!q.text) return toast("У вопроса пустой текст", "err");
+    if (q.options.some((o) => !o)) return toast("Заполните все варианты", "err");
+  }
+  const r = await fetch(API + "/admin/tests", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...authHeaders() },
+    body: JSON.stringify({ title, description, subject_id, questions }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) return toast(j.detail || "Ошибка создания", "err");
+  toast("Тест создан: " + j.title);
+  $("adm-title").value = "";
+  $("adm-desc").value = "";
+  admQuestions = [];
+  renderAdmQuestions();
+  await loadSubjects();
+  loadAdminTests();
+}
+
+// ---------- Boot ----------
+async function boot() {
+  await guard();
+  if (!currentUser) return;
+  await loadSubjects();
+  admQuestions = [{
+    text: "<p>2 + 2 = ?</p>",
+    options: ["<p>3</p>", "<p>4</p>", "<p>5</p>"],
+    correct_index: 1,
+  }];
+  renderAdmQuestions();
+  $("subj-create").onclick = createSubject;
+  $("adm-create").onclick = createTest;
+  $("adm-add-question").onclick = () => {
+    admQuestions.push({ text: "", options: ["", "", "", ""], correct_index: 0 });
+    renderAdmQuestions();
+  };
+  $("adm-refresh-tests").onclick = loadAdminTests;
+  await loadAdminTests();
+}
+
+boot();
+
+===== FILE: quiz_app/static/admin_test.js ===== =====
+const API = "";
+let token = localStorage.getItem("token") || "";
+let testId = null;
+let admQuestions = [];
+
+const $ = (id) => document.getElementById(id);
+
+function toast(msg, type = "ok") {
+  const t = $("toast");
+  t.textContent = msg;
+  t.className = "toast show " + (type === "ok" ? "ok" : "err");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => (t.className = "toast"), 2800);
+}
+function authHeaders() { return token ? { Authorization: "Bearer " + token } : {}; }
+function initials(email) { return (email || "?").slice(0, 1).toUpperCase(); }
+
+async function loadUser() {
+  if (!token) { location.href = "/"; return; }
+  const r = await fetch(API + "/cabinet/profile", { headers: authHeaders() });
+  if (!r.ok) { token = ""; localStorage.removeItem("token"); location.href = "/"; return; }
+  const user = await r.json();
+  if (!user.is_admin) { location.href = "/"; return; }
+  $("userbar").innerHTML = `
+    <div class="avatar">${initials(user.email)}</div>
+    <span class="user-email">${user.email} · админ</span>`;
+}
+
+function getTestIdFromUrl() {
+  const m = window.location.pathname.match(/\/admin\/test\/(\d+)/);
+  return m ? parseInt(m[1]) : null;
+}
+
+async function uploadImage(file) {
+  const fd = new FormData();
+  fd.append("file", file);
+  const r = await fetch(API + "/uploads/image", {
+    method: "POST", headers: authHeaders(), body: fd,
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.detail || "Ошибка загрузки");
+  return j.url;
+}
+
+function admQuestionCard(q, qi) {
+  const card = document.createElement("div");
+  card.className = "question";
+  card.dataset.qi = qi;
+  card.innerHTML = `
+    <div class="row" style="margin-bottom:8px">
+      <b>Вопрос ${qi + 1}</b>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost" type="button" data-del-q="${qi}" style="padding:4px 8px;font-size:12px">Удалить</button>
+    </div>
+    <div class="field">
+      <label>Текст вопроса</label>
+      <div class="adm-q-text" data-placeholder="Введите вопрос…"></div>
+    </div>
+    <div class="field">
+      <label>Варианты ответов (отметьте правильный)</label>
+      <div class="adm-options"></div>
+      <button class="btn btn-ghost" type="button" data-add-opt="${qi}" style="margin-top:6px;padding:4px 10px;font-size:12px">+ Вариант</button>
+    </div>
+  `;
+  const textEl = card.querySelector(".adm-q-text");
+  textEl.innerHTML = q.text || "";
+  attachEditor(textEl, { onUpload: uploadImage });
+
+  const optsWrap = card.querySelector(".adm-options");
+  (q.options || []).forEach((opt, oi) => {
+    optsWrap.appendChild(admOptionRow(qi, oi, opt, q.correct_index === oi));
+  });
+
+  card.querySelector(`[data-del-q="${qi}"]`).onclick = () => {
+    admQuestions.splice(qi, 1);
+    renderAdmQuestions();
+  };
+  card.querySelector(`[data-add-opt="${qi}"]`).onclick = () => {
+    admQuestions[qi].options.push("");
+    renderAdmQuestions();
+  };
+  return card;
+}
+
+function admOptionRow(qi, oi, html, correct) {
+  const row = document.createElement("div");
+  row.className = "row";
+  row.style.cssText = "margin-bottom:6px;align-items:flex-start";
+  row.innerHTML = `
+    <input type="radio" name="adm-correct-${qi}" ${correct ? "checked" : ""} style="margin-top:10px" />
+    <div class="adm-opt-text" style="flex:1" data-placeholder="Вариант ${oi + 1}"></div>
+    <button class="btn btn-ghost" type="button" style="padding:4px 8px;font-size:12px">✕</button>
+  `;
+  const optEl = row.querySelector(".adm-opt-text");
+  optEl.innerHTML = html || "";
+  attachEditor(optEl, { onUpload: uploadImage });
+
+  row.querySelector("input[type=radio]").onchange = () => {
+    admQuestions[qi].correct_index = oi;
+  };
+  row.querySelector("button").onclick = () => {
+    admQuestions[qi].options.splice(oi, 1);
+    if (admQuestions[qi].correct_index >= admQuestions[qi].options.length) {
+      admQuestions[qi].correct_index = 0;
+    }
+    renderAdmQuestions();
+  };
+  return row;
+}
+
+function renderAdmQuestions() {
+  const wrap = $("ed-questions-list");
+  wrap.innerHTML = "";
+  admQuestions.forEach((q, qi) => wrap.appendChild(admQuestionCard(q, qi)));
+}
+
+function collectQuestions() {
+  return admQuestions.map((q, qi) => {
+    const card = document.querySelector(`[data-qi="${qi}"]`);
+    const text = card.querySelector(".adm-q-text").innerHTML.trim();
+    const options = [...card.querySelectorAll(".adm-opt-text")].map((el) => el.innerHTML.trim());
+    return { text, options, correct_index: q.correct_index };
+  });
+}
+
+async function loadTest() {
+  testId = getTestIdFromUrl();
+  if (!testId) { location.href = "/admin"; return; }
+  const [tr, sr] = await Promise.all([
+    fetch(API + "/admin/tests/" + testId, { headers: authHeaders() }),
+    fetch(API + "/subjects"),
+  ]);
+  if (!tr.ok) { toast("Тест не найден", "err"); return; }
+  const t = await tr.json();
+  const subjects = await sr.json();
+
+  $("ed-title").value = t.title;
+  $("ed-desc").value = t.description || "";
+  $("ed-subject").innerHTML = `<option value="">— без дисциплины —</option>` +
+    subjects.map((s) => `<option value="${s.id}">${s.name}</option>`).join("");
+  $("ed-subject").value = t.subject_id || "";
+
+  admQuestions = t.questions.map((q) => ({
+    text: q.text,
+    options: q.options,
+    correct_index: q.correct_index,
+  }));
+  renderAdmQuestions();
+  await loadVersions();
+}
+
+async function loadVersions() {
+  const r = await fetch(API + `/admin/tests/${testId}/versions`, { headers: authHeaders() });
+  if (!r.ok) return;
+  const versions = await r.json();
+  const list = $("ed-versions-list");
+  list.innerHTML = versions.slice().reverse().map((v) => `
+    <div class="history-item">
+      <div>
+        <div class="history-title">v${v.version_number} ${v.is_current ? "· текущая" : ""}</div>
+        <div class="history-date">${new Date(v.created_at).toLocaleString("ru-RU")} · ${v.questions_count} вопр.${v.note ? " · " + v.note : ""}</div>
+      </div>
+      ${v.is_current ? "" : `<button class="btn btn-soft" data-restore="${v.id}" style="padding:4px 10px;font-size:12px">Сделать текущей</button>`}
+    </div>
+  `).join("");
+  list.querySelectorAll("[data-restore]").forEach((b) => {
+    b.onclick = () => restoreVersion(parseInt(b.dataset.restore));
+  });
+}
+
+async function restoreVersion(versionId) {
+  if (!confirm("Сделать эту версию текущей? Будет создана новая версия-копия.")) return;
+  const r = await fetch(API + `/admin/tests/${testId}/versions/${versionId}/restore`, {
+    method: "POST", headers: authHeaders(),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) return toast(j.detail || "Ошибка", "err");
+  toast("Восстановлено как v" + j.version_number);
+  await loadTest();
+}
+
+async function saveTest() {
+  const title = $("ed-title").value.trim();
+  const description = $("ed-desc").value.trim();
+  const subjectVal = $("ed-subject").value;
+  const subject_id = subjectVal ? parseInt(subjectVal) : null;
+  const note = $("ed-note").value.trim();
+  const questions = collectQuestions();
+  if (!title) return toast("Введите название", "err");
+  if (!questions.length) return toast("Добавьте хотя бы один вопрос", "err");
+  for (const q of questions) {
+    if (!q.text) return toast("У вопроса пустой текст", "err");
+    if (q.options.some((o) => !o)) return toast("Заполните все варианты", "err");
+  }
+  const r = await fetch(API + "/admin/tests/" + testId, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", ...authHeaders() },
+    body: JSON.stringify({ title, description, subject_id, questions, note }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) return toast(j.detail || "Ошибка сохранения", "err");
+  toast("Создана версия v" + j.version_number);
+  $("ed-note").value = "";
+  await loadVersions();
+}
+
+$("ed-add-question").onclick = () => {
+  admQuestions.push({ text: "", options: ["", "", "", ""], correct_index: 0 });
+  renderAdmQuestions();
+};
+$("ed-save").onclick = saveTest;
+
+loadUser().then(loadTest);

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Редактирование теста</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <a href="/" style="display:flex;align-items:center;gap:11px;color:inherit;text-decoration:none">
+        <div class="brand-logo">Σ</div>
+        <span>МатемТест · 9 класс</span>
+      </a>
+    </div>
+    <div id="userbar" class="user-pill"></div>
+  </div>
+</header>
+
+<main class="container" style="max-width:960px">
+
+  <div class="row" style="margin-bottom:16px">
+    <a href="/admin" class="btn btn-ghost">← В админ-панель</a>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title"><span class="badge-dot"></span>Редактирование теста</h2>
+
+    <div class="field">
+      <label>Название теста</label>
+      <input class="input" id="ed-title" />
+    </div>
+    <div class="field">
+      <label>Описание</label>
+      <input class="input" id="ed-desc" />
+    </div>
+    <div class="field">
+      <label>Дисциплина</label>
+      <select class="input" id="ed-subject"></select>
+    </div>
+    <div class="field">
+      <label>Комментарий к новой версии</label>
+      <input class="input" id="ed-note" placeholder="Например, исправлена опечатка в вопросе 3" />
+    </div>
+
+    <div class="divider"></div>
+    <div class="row" style="margin-bottom:10px">
+      <b>Вопросы</b>
+      <span class="spacer"></span>
+      <button class="btn btn-soft" id="ed-add-question" type="button">+ Вопрос</button>
+    </div>
+    <div id="ed-questions-list"></div>
+
+    <div class="row" style="margin-top:16px">
+      <button class="btn" id="ed-save">Сохранить изменения</button>
+      <a href="/admin" class="btn btn-ghost">Отмена</a>
+    </div>
+
+    <div class="divider"></div>
+    <div class="row" style="margin-bottom:10px">
+      <b>Версии</b>
+    </div>
+    <div id="ed-versions-list"></div>
+  </div>
+
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="/static/editor.js"></script>
+<script src="/static/admin_test.js"></script>
+</body>
+</html>

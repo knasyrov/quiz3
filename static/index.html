@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Математический тест — 9 класс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo">Σ</div>
+      <span>МатемТест · 9 класс</span>
+    </div>
+    <div class="user-pill">
+      <a id="admin-link" class="btn btn-ghost hidden" href="/admin">Админ-панель</a>
+      <div id="userbar" style="display:flex;align-items:center;gap:10px"></div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section id="auth-section" class="card">
+    <h2 class="card-title"><span class="badge-dot"></span>Вход в систему</h2>
+    <div class="tabs">
+      <div class="tab active" data-tab="login">Вход</div>
+      <div class="tab" data-tab="register">Регистрация</div>
+    </div>
+    <div id="login-form">
+      <div class="field"><label>Email</label>
+        <input class="input" id="login-email" type="email" placeholder="you@example.com" /></div>
+      <div class="field"><label>Пароль</label>
+        <input class="input" id="login-pass" type="password" placeholder="••••••" /></div>
+      <button class="btn btn-block" id="login-btn">Войти</button>
+    </div>
+    <div id="register-form" class="hidden">
+      <div class="field"><label>Email</label>
+        <input class="input" id="reg-email" type="email" placeholder="you@example.com" /></div>
+      <div class="field"><label>Пароль (≥ 6 символов)</label>
+        <input class="input" id="reg-pass" type="password" placeholder="••••••" /></div>
+      <button class="btn btn-block" id="register-btn">Создать аккаунт</button>
+    </div>
+    <div class="divider"></div>
+    <p class="muted">Демо: <b>student@test.ru / student123</b> · админ: <b>admin@test.ru / admin123</b></p>
+  </section>
+
+  <section id="app-section" class="hidden">
+
+    <div class="card">
+      <h2 class="card-title"><span class="badge-dot"></span>Дисциплины</h2>
+      <div id="subjects-grid" class="subjects-grid">
+        <div class="empty">Загрузка…</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2 class="card-title">
+          <span class="badge-dot"></span>
+          <span id="tests-title">Тесты</span>
+        </h2>
+        <div class="row" style="margin-bottom:12px">
+          <button class="btn btn-ghost" id="filter-reset">Все дисциплины</button>
+        </div>
+        <div id="tests-list" class="test-list">
+          <div class="empty">Загрузка…</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title"><span class="badge-dot"></span>История прохождений</h2>
+        <div id="history-list"><div class="empty">Пока нет пройденных тестов</div></div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="/static/editor.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
